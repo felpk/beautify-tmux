@@ -15,11 +15,11 @@ while IFS='|' read -r sess id light todo dir active wname name; do
   [ "$wname" = "💤" ] && continue
   if [ "$sess" != "$cur" ]; then
     [ -n "$cur" ] && args+=("")
-    args+=("-#[fg=colour244]$(esc "$sess")" "" "")
+    args+=("-#[fg=colour244]$(esc "${sess^^}")" "" "")
     cur="$sess"
   fi
   # a pane nobody named only carries the host name: show its folder instead
-  if [ -z "$name" ] || [ "$name" = "$host" ]; then name="$dir"; dir=""; fi
+  if [ -z "$name" ] || [ "$name" = "$host" ]; then name="$dir"; dir=""; else name="${name^^}"; fi
   mark="  "; [ "$active" = 1 ] && mark="▶ "
   label="$mark${light:+$light }${todo:+📌 }#[bold]$(esc "$name")#[nobold]${dir:+  #[fg=colour244]$(esc "$dir")}"
   args+=("$label" "" "switch-client -t '$id' ; select-window -t '$id' ; select-pane -t '$id'")
