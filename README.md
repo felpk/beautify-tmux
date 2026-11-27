@@ -91,6 +91,8 @@ Everything else is stock tmux.
 
 Open `tmux.conf`. The colours are tmux colour numbers: `colour46` green, `colour196` red, `colour220` yellow, `colour245` grey, `colour239` the strip behind the border. Run `tmux source-file ~/.tmux.conf` after editing.
 
+Every title (pane, window, session) is shown in capitals. To keep the original case, delete `${UP_O}` and `${UP_C}` around the titles in `tmux.conf`.
+
 If you'd rather have single-line borders, change `double` to `single` or `heavy`.
 
 ## Uninstall

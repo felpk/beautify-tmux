@@ -91,6 +91,8 @@ Tout le reste est le tmux d'origine.
 
 Ouvrez `tmux.conf`. Les couleurs sont des numéros de couleur tmux : `colour46` vert, `colour196` rouge, `colour220` jaune, `colour245` gris, `colour239` la bande derrière la bordure. Lancez `tmux source-file ~/.tmux.conf` après modification.
 
+Tous les titres (volet, fenêtre, session) s'affichent en majuscules. Pour garder la casse d'origine, supprimez `${UP_O}` et `${UP_C}` autour des titres dans `tmux.conf`.
+
 Si vous préférez des bordures à trait simple, remplacez `double` par `single` ou `heavy`.
 
 ## Désinstaller

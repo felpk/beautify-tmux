@@ -91,6 +91,8 @@ O resto é o tmux de fábrica.
 
 Abra o `tmux.conf`. As cores são números de cor do tmux: `colour46` verde, `colour196` vermelho, `colour220` amarelo, `colour245` cinza, `colour239` a faixa atrás da borda. Depois de editar, rode `tmux source-file ~/.tmux.conf`.
 
+Todo título (painel, janela, sessão) aparece em maiúsculas. Para manter como veio, apague `${UP_O}` e `${UP_C}` em volta dos títulos no `tmux.conf`.
+
 Se preferir borda simples, troque `double` por `single` ou `heavy`.
 
 ## Desinstalar
