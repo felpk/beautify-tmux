@@ -14,7 +14,7 @@ Config de tmux que pinta cada painel conforme o que o Claude Code dentro dele es
 
 **Pra que.** Olha a tela, vai no painel vermelho, responde. Os verdes estão livres pra próxima tarefa.
 
-**Como.** O Claude Code roda hooks nos eventos dele. O `install.sh --claude` registra três. Cada um chama o `hooks/tmux-light.sh`, que grava uma opção do painel chamada `@light`, e a cor da borda no `tmux.conf` lê essa opção.
+**Como.** O Claude Code roda hooks nos eventos dele. O `install.sh --claude` registra três. Cada um chama o `hooks/tmux-light.sh`, que grava uma opção do painel chamada `@light`, e a cor da borda no `tmux.conf` lê essa opção. Esc e tarefas em segundo plano não disparam hook, então o `hooks/tmux-light-sync.sh` também lê a cada 2 segundos o estado que o Claude Code grava em `~/.claude/sessions/` e corrige a luz que ficou presa.
 
 A config também põe uma barra de título com a pasta e o título da sessão, borda de linha dupla e Alt + setas pra trocar de painel.
 Os painéis em que você não está ficam apagados (modo foco), e um painel que você só quer mandar trabalhar e esquecer pode ser escondido enquanto roda. Cada painel, inclusive o ativo, tem um fundo levemente tingido de uma cor diferente (o ativo não fica preto, só ganha letra branca forte), para dois painéis lado a lado nunca virarem um bloco só (`set -g @tint 0` desliga).

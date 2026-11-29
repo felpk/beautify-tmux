@@ -14,7 +14,7 @@ tmux config that colours each pane by what the Claude Code session inside it is 
 
 **What for.** Look at the screen, go to the red pane, answer it. Green panes are free for the next task.
 
-**How.** Claude Code runs hooks on its own events. `install.sh --claude` registers three of them. Each one calls `hooks/tmux-light.sh`, which sets a pane option called `@light`, and the border colour in `tmux.conf` reads that option.
+**How.** Claude Code runs hooks on its own events. `install.sh --claude` registers three of them. Each one calls `hooks/tmux-light.sh`, which sets a pane option called `@light`, and the border colour in `tmux.conf` reads that option. Esc and background wake-ups fire no hook, so `hooks/tmux-light-sync.sh` also reads the state Claude Code writes in `~/.claude/sessions/` every 2 seconds and fixes a light that got stuck.
 
 The config also adds a title bar with the folder and the session title, double-line borders, and Alt + arrows to move between panes.
 Panes you are not in fade out (focus mode), and a pane you only want to fire and forget can be hidden while it works. Every pane keeps its own faint background tint, the active one included (it shows bright white text instead of going black), so two panes side by side never blend into one block (`set -g @tint 0` turns it off).

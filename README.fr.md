@@ -14,7 +14,7 @@ Config tmux qui colore chaque panneau selon ce que fait la session Claude Code q
 
 **Pour quoi faire.** Un coup d'œil à l'écran, on va au panneau rouge et on répond. Les panneaux verts sont libres pour la tâche suivante.
 
-**Comment.** Claude Code lance des hooks sur ses propres événements. `install.sh --claude` en enregistre trois. Chacun appelle `hooks/tmux-light.sh`, qui définit une option de panneau appelée `@light`, et la couleur de bordure du `tmux.conf` lit cette option.
+**Comment.** Claude Code lance des hooks sur ses propres événements. `install.sh --claude` en enregistre trois. Chacun appelle `hooks/tmux-light.sh`, qui définit une option de panneau appelée `@light`, et la couleur de bordure du `tmux.conf` lit cette option. Échap et les réveils en arrière-plan ne lancent aucun hook, donc `hooks/tmux-light-sync.sh` lit aussi toutes les 2 secondes l'état que Claude Code écrit dans `~/.claude/sessions/` et corrige un voyant resté bloqué.
 
 La config ajoute aussi une barre de titre avec le dossier et le titre de la session, des bordures à double trait, et Alt + flèches pour passer d'un panneau à l'autre.
 Les panneaux où vous n'êtes pas s'estompent (mode focus), et un panneau qu'on lance pour l'oublier peut être caché pendant qu'il travaille. Chaque panneau, l'actif compris, garde sa propre teinte de fond, légère (l'actif ne devient pas noir, il passe en texte blanc vif), pour que deux panneaux côte à côte ne se confondent jamais (`set -g @tint 0` la désactive).

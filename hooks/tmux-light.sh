@@ -32,7 +32,7 @@ case "$state" in
   *)    echo "usage: $0 busy|done|ask|off" >&2; exit 1 ;;
 esac
 
-tmux set-option -p -t "$TMUX_PANE" @light "$light" 2>/dev/null
+tmux set-option -p -t "$TMUX_PANE" @light "$light" \; set-option -p -t "$TMUX_PANE" @light-at "$(date +%s%3N)" 2>/dev/null
 
 # Optional bell: 1 beep for 🟡, 2 for 🟢, 3 for 🔴. Turn on with: tmux set -g @light-bell on
 if [ "$(tmux show -gv @light-bell 2>/dev/null)" = on ]; then
