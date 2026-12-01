@@ -5,7 +5,6 @@ set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 CONF="$HOME/.tmux.conf"
 SETTINGS="$HOME/.claude/settings.json"
-HOOK="$DIR/hooks/tmux-light.sh"
 
 if [ -f "$CONF" ]; then
   tmp=$(mktemp)
@@ -16,9 +15,9 @@ fi
 
 if [ -f "$SETTINGS" ] && command -v jq >/dev/null; then
   tmp=$(mktemp)
-  jq --arg h "$HOOK" '
+  jq --arg h "$DIR/hooks/" '
     if .hooks then
-      .hooks |= (with_entries(.value |= map(select((.hooks // []) | all(.command | startswith($h) | not))))
+      .hooks |= (with_entries(.value |= map(select((.hooks // []) | all(.command | contains($h) | not))))
                  | with_entries(select(.value | length > 0)))
     else . end
   ' "$SETTINGS" > "$tmp" && mv "$tmp" "$SETTINGS"

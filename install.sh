@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs beautify-tmux.
 #   ./install.sh            tmux config only
-#   ./install.sh --claude   also adds the status-light and Mermaid hooks to Claude Code
+#   ./install.sh --claude   also adds the status-light, Mermaid and clear-summary hooks to Claude Code
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -50,6 +50,16 @@ if [ "${1:-}" = "--claude" ]; then
       | map(select((.hooks // []) | all(.command != $h)))
       + [{hooks: [{type: "command", command: $h}]}])' "$SETTINGS" > "$tmp" && mv "$tmp" "$SETTINGS"
   chmod +x "$MM"
+  # Short summary of the old conversation on screen after /clear (needs node).
+  CS="$DIR/hooks/claude-clear-summary.js"
+  jq --arg h "node $CS" '
+    def add(ev; arg):
+      .hooks[ev] = ((.hooks[ev] // [])
+        | map(select((.hooks // []) | all(.command | startswith($h) | not)))
+        + [{hooks: [{type: "command", command: ($h + " " + arg)}]}]);
+    add("SessionEnd"; "end") | add("SessionStart"; "start")' "$SETTINGS" > "$tmp" && mv "$tmp" "$SETTINGS"
+  chmod +x "$CS"
+  command -v node >/dev/null || echo "claude: install node to get the summary after /clear"
   command -v mermaid-ascii >/dev/null || echo "claude: install mermaid-ascii to see diagrams (github.com/AlexanderGrooff/mermaid-ascii/releases)"
   echo "claude: hooks added to $SETTINGS (backup saved next to it)"
 fi
