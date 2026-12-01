@@ -46,7 +46,7 @@ This also registers three hooks in `~/.claude/settings.json` (it needs `jq`, and
 
 Your existing hooks stay where they are.
 
-It also adds `hooks/claude-mermaid.py`: when a reply has a ```` ```mermaid ```` block, the diagram is drawn with box characters right below it, so it reads in any terminal. It only shows on your screen, so it costs no tokens. It needs [mermaid-ascii](https://github.com/AlexanderGrooff/mermaid-ascii/releases) on your `PATH`.
+It also adds `hooks/claude-mermaid.py`: when a reply has a ```` ```mermaid ```` block, the diagram is drawn with box characters, so it reads in any terminal. Inside tmux it opens in a narrow pane next to Claude's and updates with every reply (it shows even in focus view, and closes with Claude's pane); outside tmux it shows below the reply. It only shows on your screen, so it costs no tokens. It needs [mermaid-ascii](https://github.com/AlexanderGrooff/mermaid-ascii/releases) on your `PATH`.
 
 ### With anything else
 
