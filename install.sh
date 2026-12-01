@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs beautify-tmux.
 #   ./install.sh            tmux config only
-#   ./install.sh --claude   also adds the status-light hooks to Claude Code
+#   ./install.sh --claude   also adds the status-light and Mermaid hooks to Claude Code
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -44,6 +44,13 @@ if [ "${1:-}" = "--claude" ]; then
     | add("Stop"; null; "done")
     | add("Notification"; "permission_prompt|elicitation_dialog"; "ask")
   ' "$SETTINGS" > "$tmp" && mv "$tmp" "$SETTINGS"
+  # Mermaid diagrams in Claude's replies, drawn in the terminal (needs mermaid-ascii).
+  MM="$DIR/hooks/claude-mermaid.py"
+  jq --arg h "$MM" '.hooks.Stop = ((.hooks.Stop // [])
+      | map(select((.hooks // []) | all(.command != $h)))
+      + [{hooks: [{type: "command", command: $h}]}])' "$SETTINGS" > "$tmp" && mv "$tmp" "$SETTINGS"
+  chmod +x "$MM"
+  command -v mermaid-ascii >/dev/null || echo "claude: install mermaid-ascii to see diagrams (github.com/AlexanderGrooff/mermaid-ascii/releases)"
   echo "claude: hooks added to $SETTINGS (backup saved next to it)"
 fi
 

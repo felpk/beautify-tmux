@@ -46,6 +46,8 @@ This also registers three hooks in `~/.claude/settings.json` (it needs `jq`, and
 
 Your existing hooks stay where they are.
 
+It also adds `hooks/claude-mermaid.py`: when a reply has a ```` ```mermaid ```` block, the diagram is drawn with box characters right below it, so it reads in any terminal. It only shows on your screen, so it costs no tokens. It needs [mermaid-ascii](https://github.com/AlexanderGrooff/mermaid-ascii/releases) on your `PATH`.
+
 ### With anything else
 
 The light is just a pane option called `@light`, so any script can set it. The hook script works on its own:

@@ -46,6 +46,8 @@ Também registra três hooks no `~/.claude/settings.json` (precisa do `jq` e faz
 
 Os hooks que você já tinha continuam lá.
 
+Também adiciona o `hooks/claude-mermaid.py`: quando a resposta tem um bloco ```` ```mermaid ````, o diagrama aparece desenhado logo abaixo, com caracteres de caixa, legível em qualquer terminal. Só aparece na sua tela, então não gasta token. Precisa do [mermaid-ascii](https://github.com/AlexanderGrooff/mermaid-ascii/releases) no `PATH`.
+
 ### Com qualquer outra coisa
 
 O sinal é só uma opção de painel chamada `@light`, então qualquer script pode mexer nela. O script do hook funciona sozinho:
