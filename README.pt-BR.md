@@ -48,6 +48,8 @@ Os hooks que você já tinha continuam lá.
 
 Também adiciona o `hooks/claude-mermaid.py`: quando a resposta tem um bloco ```` ```mermaid ````, o diagrama aparece desenhado com caracteres de caixa, legível em qualquer terminal. No tmux ele abre num painel estreito ao lado do Claude e atualiza a cada resposta (aparece até no modo foco e fecha junto com o painel do Claude); fora do tmux aparece logo abaixo da resposta. Só aparece na sua tela, então não gasta token. Precisa do [mermaid-ascii](https://github.com/AlexanderGrooff/mermaid-ascii/releases) no `PATH`.
 
+E o `hooks/claude-clear-summary.js`: depois do `/clear`, uma nota `🧹 Previous session:` mostra de 1 a 3 linhas da conversa que você acabou de limpar, para lembrar onde estava. Ele pega o bloco `📌 Summary:` (ou `📌 Resumo:`) no fim da última resposta do Claude, ou o seu primeiro pedido se não houver, e guarda por painel do tmux. Só aparece na sua tela, então não gasta token. Precisa do `node`.
+
 ### Com qualquer outra coisa
 
 O sinal é só uma opção de painel chamada `@light`, então qualquer script pode mexer nela. O script do hook funciona sozinho:

@@ -48,6 +48,8 @@ Vos hooks existants restent en place.
 
 Il ajoute aussi `hooks/claude-mermaid.py` : quand une réponse contient un bloc ```` ```mermaid ````, le diagramme est dessiné avec des caractères de boîte, lisible dans n'importe quel terminal. Dans tmux, il s'ouvre dans un panneau étroit à côté de celui de Claude et se met à jour à chaque réponse (il reste visible en vue focus et se ferme avec le panneau de Claude) ; hors de tmux, il s'affiche sous la réponse. Il ne s'affiche que chez vous, donc il ne coûte aucun token. Il faut [mermaid-ascii](https://github.com/AlexanderGrooff/mermaid-ascii/releases) dans le `PATH`.
 
+Et `hooks/claude-clear-summary.js` : après `/clear`, une note `🧹 Previous session:` affiche 1 à 3 lignes sur la conversation que vous venez d'effacer, pour vous rappeler où vous en étiez. Il prend le bloc `📌 Summary:` (ou `📌 Resumo:`) à la fin de la dernière réponse de Claude, ou votre premier message s'il n'y en a pas, et le garde par panneau tmux. Il ne s'affiche que chez vous, donc il ne coûte aucun token. Il faut `node`.
+
 ### Avec autre chose
 
 Le voyant n'est qu'une option de panneau appelée `@light`, donc n'importe quel script peut la définir. Le script de hook fonctionne tout seul :
