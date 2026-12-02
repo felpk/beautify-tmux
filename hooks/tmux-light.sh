@@ -11,9 +11,13 @@
 
 [ -z "$TMUX_PANE" ] && exit 0
 state="$1"
+# Antigravity CLI runs its hooks before every model call, not once per turn.
+agent=$(tmux display -p -t "$TMUX_PANE" '#{pane_current_command}' 2>/dev/null)
 
 if [ "$state" = done ] && [ ! -t 0 ] && command -v jq >/dev/null; then
   input="$(cat)"
+  # Antigravity: Stop with work still running in the background is not the end of the turn.
+  [ "$(jq -r '.fullyIdle' <<<"$input" 2>/dev/null)" = false ] && exit 0
   msg=$(jq -r '.last_assistant_message // empty' <<<"$input" 2>/dev/null)
   if [ -z "$msg" ]; then
     t=$(jq -r '.transcript_path // empty' <<<"$input" 2>/dev/null)
@@ -35,7 +39,8 @@ esac
 tmux set-option -p -t "$TMUX_PANE" @light "$light" \; set-option -p -t "$TMUX_PANE" @light-at "$(date +%s%3N)" 2>/dev/null
 
 # Optional bell: 1 beep for 🟡, 2 for 🟢, 3 for 🔴. Turn on with: tmux set -g @light-bell on
-if [ "$(tmux show -gv @light-bell 2>/dev/null)" = on ]; then
+# Antigravity (agy) stays silent on 🟡 so it only beeps when the answer is ready.
+if [ "$(tmux show -gv @light-bell 2>/dev/null)" = on ] && [ "$agent$light" != "agy🟡" ]; then
   case "$light" in 🟡) n=1 ;; 🟢) n=2 ;; *) n=3 ;; esac
   tty=$(tmux display -p -t "$TMUX_PANE" '#{pane_tty}' 2>/dev/null)
   [ -w "$tty" ] && ( for _ in $(seq "$n"); do printf '\a' >"$tty"; sleep 0.35; done ) >/dev/null 2>&1 &

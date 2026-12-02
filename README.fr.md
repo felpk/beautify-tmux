@@ -66,7 +66,7 @@ tmux set -p @light 🟢
 tmux set -p -u @light   # l'éteindre
 ```
 
-Pour l'entendre aussi (1 bip 🟡, 2 🟢, 3 🔴), ajoutez `set -g @light-bell on` dans votre `~/.tmux.conf`.
+Pour l'entendre aussi (1 bip 🟡, 2 🟢, 3 🔴), ajoutez `set -g @light-bell on` dans votre `~/.tmux.conf`. Antigravity (`agy`) ne bipe pas sur 🟡.
 
 ## Bordures partagées (optionnel)
 

@@ -66,7 +66,7 @@ tmux set -p @light 🟢
 tmux set -p -u @light   # turn it off
 ```
 
-To also hear it (1 beep 🟡, 2 🟢, 3 🔴), put `set -g @light-bell on` in your `~/.tmux.conf`.
+To also hear it (1 beep 🟡, 2 🟢, 3 🔴), put `set -g @light-bell on` in your `~/.tmux.conf`. Antigravity (`agy`) skips the 🟡 beep.
 
 ## Split borders (optional)
 
