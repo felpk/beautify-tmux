@@ -11,13 +11,21 @@ command -v jq >/dev/null || exit 0
 dir="$HOME/.claude/sessions"
 [ -d "$dir" ] || exit 0
 
-for f in "$dir"/*.json; do
-  [ -f "$f" ] || continue
-  read -r pid pane status at < <(jq -r '[.pid, (.tmux // "" | sub("^.*\\.";"")), .status, (.statusUpdatedAt // 0)] | @tsv' "$f" 2>/dev/null) || continue
-  case "$pane" in %*) ;; *) continue ;; esac
+# tmux runs this once per client and per redraw, not once per interval:
+# run at most every 10 s across all clients, and never two at once.
+stamp="${TMPDIR:-/tmp}/tmux-light-sync.$(id -u)"
+now=$(date +%s)
+last=$(cat "$stamp" 2>/dev/null)
+[ $((now - ${last:-0})) -ge 10 ] || exit 0
+exec 9>"$stamp.lock"
+flock -n 9 || exit 0
+echo "$now" >"$stamp"
+
+# One jq for every session file, one tmux call per live pane.
+jq -r 'select((.tmux // "") | test("\\.%")) | [.pid, (.tmux | sub("^.*\\.";"")), .status, (.statusUpdatedAt // 0)] | @tsv' "$dir"/*.json 2>/dev/null |
+while read -r pid pane status at; do
   kill -0 "$pid" 2>/dev/null || continue
-  light=$(tmux show -pqv -t "$pane" @light 2>/dev/null) || continue
-  set_at=$(tmux show -pqv -t "$pane" @light-at 2>/dev/null)
+  read -r light set_at < <(tmux display -p -t "$pane" '#{@light} #{@light-at}' 2>/dev/null) || continue
   [ "$at" -gt "${set_at:-0}" ] 2>/dev/null || continue
   new=
   case "$status:$light" in
