@@ -88,6 +88,7 @@ Compila o tmux 3.4 com um patch pequeno (`patches/`) num container Docker descar
 | `Prefixo` e depois `H` | Esconde o painel: ele continua rodando sem você ver, e uma capa fica no lugar com o título e a luz. `H` de novo mostra ele, `Prefixo` e depois `x` fecha |
 | `Prefixo` e depois `w` | Lista todos os painéis pelo título, luz e pasta, agrupados por sessão, sem números. `Enter` vai até ele (`Prefixo` e depois `W` mantém a árvore numerada) |
 | `Prefixo` e depois `F` | Liga/desliga o foco: os outros painéis apagam e ficam só com o título (ligado por padrão) |
+| `Prefixo` e depois `a` | Suas últimas 15 perguntas ao Claude Code e o que ele respondeu, da mais nova para a mais antiga, agrupadas por conversa (`scripts/claude-recent.py`). Usa o bloco `📌 Resumo:` de cada resposta, ou o primeiro parágrafo. Lê os históricos na sua máquina, não gasta tokens e esconde o que parece senha, token ou e-mail. Precisa de `python3` e `less`; `q` fecha |
 
 O resto é o tmux de fábrica.
 
